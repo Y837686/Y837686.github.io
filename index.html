@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 适配手机端，手机打开也能正常玩 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>联机国际象棋</title>
+    <!-- 引入棋盘样式 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- PeerJS核心CDN（联机用，已内置，不用改） -->
+    <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <!-- 顶部操作区：创建/加入房间、房间号/回合提示 -->
+    <div class="operate-bar">
+        <input type="text" id="roomInput" placeholder="输入对方房间号加入">
+        <button onclick="createRoom()">创建房间</button>
+        <button onclick="joinRoom()">加入房间</button>
+        <div id="roomTip">未创建/加入房间</div>
+        <div id="turnTip">白方回合，请走棋</div>
+    </div>
+    <!-- 棋盘容器 -->
+    <div class="chessboard" id="chessboard"></div>
+
+    <!-- 引入棋类+联机逻辑 -->
+    <script src="script.js"></script>
+</body>
+</html>
